@@ -42,7 +42,28 @@ Expected: `2 passed` on the sample test file. Every commit from lesson 1 onward 
 
 Step through the lessons chronologically. Each commit leaves the tree in a runnable state — `uv run pytest -q` works at every commit.
 
-<!-- Commit walkthrough table is appended after the lesson commits land. -->
+| Step | Commit | Description |
+|---|---|---|
+| 0 | [`7ef9367`](https://github.com/vytharion/ruff-format-replace-black-isort/commit/7ef9367) | Project scaffold (package + tests, no linter yet) |
+| 1 | [`92b158e`](https://github.com/vytharion/ruff-format-replace-black-isort/commit/92b158e) | Baseline `black` + `isort` config + Makefile |
+| 2 | [`e12afa3`](https://github.com/vytharion/ruff-format-replace-black-isort/commit/e12afa3) | Add `ruff` alongside; `make parity` proves byte-identical output |
+| 3 | [`bc702c6`](https://github.com/vytharion/ruff-format-replace-black-isort/commit/bc702c6) | Delete `black` + `isort` from deps and config |
+| 4 | [`5c5989a`](https://github.com/vytharion/ruff-format-replace-black-isort/commit/5c5989a) | Collapse pre-commit hooks + GitHub Actions step to a single `ruff` invocation |
+| 5 | [`f491d7d`](https://github.com/vytharion/ruff-format-replace-black-isort/commit/f491d7d) | `bench/bench_format.py` — measured 10.8x speedup on 400 files / 50k LOC |
+
+To replay a specific step:
+
+```bash
+git checkout 92b158e
+make check   # runs black --check + isort --check-only
+```
+
+Or jump to the ruff-only state:
+
+```bash
+git checkout bc702c6
+make check   # single ruff invocation, same result
+```
 
 ## Repo layout
 
