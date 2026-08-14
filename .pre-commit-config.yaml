@@ -1,0 +1,9 @@
+# One ruff repo replaces the psf/black-pre-commit-mirror + PyCQA/isort pair.
+# Both format and import-sort now share a single cache and a single Rust binary.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.7
+    hooks:
+      - id: ruff-format
+      - id: ruff
+        args: [--select, I, --fix]

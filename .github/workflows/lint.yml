@@ -1,0 +1,24 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ruff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.11"
+      - name: Install dev deps
+        run: uv sync --extra dev
+      # One check step replaces the previous two (black --check + isort --check-only).
+      - name: Ruff format check
+        run: uv run ruff format --check src tests
+      - name: Ruff import-order check
+        run: uv run ruff check --select I src tests
+      - name: Pytest
+        run: uv run pytest -q
