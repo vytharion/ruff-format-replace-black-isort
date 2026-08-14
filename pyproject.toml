@@ -8,8 +8,6 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
-    "black>=24.0",
-    "isort>=5.13",
     "ruff>=0.5",
 ]
 
@@ -24,30 +22,21 @@ packages = ["src/example_pkg"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 
-[tool.black]
-line-length = 88
-target-version = ["py311"]
-
-[tool.isort]
-profile = "black"
-line_length = 88
-src_paths = ["src", "tests"]
-known_first_party = ["example_pkg"]
-
 [tool.ruff]
 line-length = 88
 target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.format]
-# Match black's defaults so parity can be checked side by side.
+# Preserved from black defaults during cutover so diffs stay empty.
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
 line-ending = "auto"
 
 [tool.ruff.lint]
-select = ["I"]  # isort rules only, for lesson 2's side-by-side parity check.
+# I = isort import ordering. Expand later (E, F, UP, B, SIM) after the migration lands.
+select = ["I"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["example_pkg"]
