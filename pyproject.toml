@@ -10,6 +10,7 @@ dev = [
     "pytest>=8.0",
     "black>=24.0",
     "isort>=5.13",
+    "ruff>=0.5",
 ]
 
 [build-system]
@@ -32,3 +33,21 @@ profile = "black"
 line_length = 88
 src_paths = ["src", "tests"]
 known_first_party = ["example_pkg"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+# Match black's defaults so parity can be checked side by side.
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = ["I"]  # isort rules only, for lesson 2's side-by-side parity check.
+
+[tool.ruff.lint.isort]
+known-first-party = ["example_pkg"]
